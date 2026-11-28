@@ -91,7 +91,7 @@ struct Card{
     A struct that defines what properties and methods a card has.
 
     *****Definition of use of const in functions*****
-    const function(){} -> a function that cannot be modified 
+    const function(){} -> a function returns something that cannot be modified 
     function(const parameter){} -> the function cannot modify the parameters given
     function() const {} -> the function cannot modify the object itself
     */
@@ -309,6 +309,7 @@ class Game{
         if(!used){
             typeWriter("Already used!");
 
+            pressEnterToContinue();
             system("cls");
             return;
         }
@@ -355,7 +356,7 @@ class Game{
             case 'J':
                 if(correct){
                     typeWriter("Special ability activated! Heavy Storm!!\n");
-                    for(int i = amount; i > 0; --i){
+                    for(int i = amount; i > 0 && !stack.isEmpty(); --i){
                         auto card = stack.pop();
                         typeWriter("Removed: ");
                         cout << card->toStringSymbol() << endl << endl;
@@ -473,7 +474,7 @@ class Game{
             }
 
             if(isOver() && stack.size() > 0){
-                typeWriter("\033[1;31mYOU LOSE!!!!\033[0mn\n\n");
+                typeWriter("\033[1;31mYOU LOSE!!!!\033[0m\n\n");
             }else{
                 typeWriter("\033[1;32mYOU WIN!!!!\033[0m\n\n");
             }
