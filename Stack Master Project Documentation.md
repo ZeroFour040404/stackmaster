@@ -1,16 +1,20 @@
-# Stack Master: Project Documentation
+anthe Stack Master: Project Documentation
 
 ## I. Introduction
 
-Data structures are a foundation of computing because they provide efficient ways to store and manipulate data ([Srihith et al., 2023](https://www.academia.edu/100168710/The_Backbone_of_Computing_An_Exploration_of_Data_Structures)). However, the subject is difficult for many Computer Science students. [Mtaho and Mselle (2024)](https://ajol.info/index.php/tji/article/view/276299) describe it as a highly demanding course, often associated with high cognitive load and high failure and dropout rates.
+Data structures are a foundation of computing because they provide efficient ways to store and manipulate data ([Srihith et al., 2023](https://www.academia.edu/100168710/The_Backbone_of_Computing_An_Exploration_of_Data_Structures)). They are the building blocks behind many applications we use today like undoing in text to back button of browser. However, the subject is difficult for many Computer Science students. [Mtaho and Mselle (2024)](https://ajol.info/index.php/tji/article/view/276299) describe it as a highly demanding course, often associated with high cognitive load and high failure and dropout rates.
 
-Faulty mental models can also keep students from fully understanding specific topics. This makes it harder to apply higher-order thinking skills and solve complex real-world problems (Kandakatla, 2024).
+Faulty mental models can also keep students from fully understanding specific topics. This makes it harder to apply higher-order thinking skills and solve complex real-world problems (Kandakatla, 2024). For some examples, some newbies confuse a stack with a queue. 
 
-STACK MASTER responds to this by letting users practice stack operations directly and then apply them in a card-based memory game.
+STACK MASTER responds to this by letting users practice stack operations directly and then apply them in a card-based memory game. Instead of reading about stacks, the user pushes cards, pop cards, peeks  the top card, and 
+sees the stack change in time. By using Play cards, the concept will becomes easier to visualize and remember. 
 
 ## II. Description of the Project
 
 STACK MASTER is a C++17 console application for Windows that demonstrates the stack, a last-in, first-out data structure holding up to 15 playing cards. It has two parts: a stack operations menu and a hidden card game.
+
+The stack is implemented using an array with a fixed capacity  15. A variable called 
+topindex keeps track of the top card. At the start, it is -1 but every push increases it and every pop decreases it. 
 
 ### Stack operations menu
 
@@ -46,6 +50,8 @@ Text appears with a typewriter effect that Enter can skip. The program also uses
 ## III. Objectives
 
 The main objective is to develop an interactive C++ program that helps users understand and apply stack operations.
+
+This main objective is divided by 4 specific objectives.
 
 1. To implement an array-based stack that supports push, pop, peek, and display.
 2. To use programming concepts such as structures, classes, references, optional values, and the Standard Library.
