@@ -10,12 +10,19 @@
 #include <algorithm>
 #include <windows.h>
 #include <math.h>
+//includes all header files needed for the program
 
 using namespace std;
 using Clock = std::chrono::steady_clock;
 
 //HELPER FUNCTIONS
 bool waitOnEnterKey(char key = '\n', int milliseconds = 10){
+    /*
+    A boolean function that waits for a specific key input that can be changed or modified to spefic needs.
+    If the key is pressed within 'milliseconds' milliseconds, the boolean ruturns true, false otherwise.
+    Note that this function only waits once for the given amount of time, and returns false if it has waited for too long.
+    */
+
     auto end = Clock::now() + std::chrono::milliseconds(milliseconds);
     do{
         while(_kbhit()){
@@ -29,7 +36,13 @@ bool waitOnEnterKey(char key = '\n', int milliseconds = 10){
     return false;
 }
 
-void typeWriter(const string& text, int delayMS = 15) {
+void typeWriter(const string& text, int delayMS = 15){
+    /*
+    A function that prints characters in a string one at a time.
+    It calls for the waitOnEnterKey() function each time in order to delay consecutive character prints.
+    If at any point the user decided to press enter (\r) on their keyboard, waitOnEnterKey() returns true and the whole text prints immediately.
+    */
+
     for(size_t i = 0; i < text.length(); ++i){
         cout << text[i] << flush;
         if(waitOnEnterKey('\r', delayMS)){
@@ -40,6 +53,13 @@ void typeWriter(const string& text, int delayMS = 15) {
 }
 
 bool pressEnterToContinue(int repeats = 0, int wait = 500){
+    /*
+    This function has two different, but similar jobs. 
+    One is used as a count down, and the other is to be used as to wait for an input indefinitely.
+    By repeadly calling waitOnEnterKey(), this function can keep track of the number of times it has waited.
+    If it can wait indefinitely, then it will; otherwise, it will return false whenever it has exhausted the number of times it can wait.
+    */
+
     int counter = -1;
 
     typeWriter("Press Enter to continue...");
@@ -67,6 +87,15 @@ bool pressEnterToContinue(int repeats = 0, int wait = 500){
 }
 
 struct Card{
+    /*
+    A struct that defines what properties and methods a card has.
+
+    *****Definition of use of const in functions*****
+    const function(){} -> a function that cannot be modified 
+    function(const parameter){} -> the function cannot modify the parameters given
+    function() const {} -> the function cannot modify the object itself
+    */
+
     string suit = ""; // Hearts, Diamonds, Clubs, Spades
     string rank = ""; // 2, 3, 4, 5, 6, 7, 8, 9, 10, J, Q, K, A
     bool revealed = false;
@@ -97,9 +126,13 @@ struct Card{
 };
 
 class Stack{
+    /*
+    Think of this as the idea of where the Cards will be placed.
+    */
+
     private:
-        int topIndex = -1;
-        static constexpr int CAPACITY = 15;
+        int topIndex = -1; //index of -1 means the end of an array. Since this is a stack the top card is the last one added.
+        static constexpr int CAPACITY = 15; //It can only hold at most 15 cards.
         Card stackArray[CAPACITY];
 
     public:
@@ -169,14 +202,18 @@ class Stack{
 };
 
 class Game{
+    /*
+    A class that defines the game.
+    */
+
     Stack stack;
     vector<Card> deck;
-    mt19937 rng{random_device{}()};
+    mt19937 rng{random_device{}()}; //random number generator
 
     int marks = 0;
     bool redJoker = true, blackJoker = true;
 
-    void buildDeck(){
+    void buildDeck(){ //Creates a deck of cards the game will draw from when called as to avoid non-unique cards.
         deck.clear();
         for(string suit : {"Hearts", "Diamonds", "Clubs", "Spades"}){
             for(string rank : {"2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"}){
@@ -197,7 +234,7 @@ class Game{
         return card;
     }
 
-    void addCards(int n){
+    void addCards(int n){ //Adds n amount of cards onto the stack.
         for(int i = 0; i < n && !stack.isFull(); ++i){
             Card card = draw();
             stack.push(card);
@@ -212,6 +249,11 @@ class Game{
     bool isOver(){
         return stack.size() >= 15 || marks >= 5;
     }
+
+
+    /*
+    The next three functions determines the actions that can be used inside of the game.
+    */
 
     void guess(){
         string rank, suit;
@@ -284,8 +326,11 @@ class Game{
         pressEnterToContinue();
         system("cls");
     }
+    /*
+    End of User Actions
+    */
 
-    void applyEffect(const Card& card, bool correct){
+    void applyEffect(const Card& card, bool correct){ //Determines how the J, Q, and K affects the game.
         char suit = card.suit[0]; 
         char rank = card.rank[0];
         int amount = 0;
@@ -349,7 +394,7 @@ class Game{
     }
 
     public:
-        void run(){
+        void run(){ //Entry point for the game.
             buildDeck();
             addCards(7);
             while(!isOver() && stack.size() > 0){
@@ -385,7 +430,7 @@ class Game{
                     "Choice: ");
 
                 int choice;
-                while(!(cin >> choice)){
+                while(!(cin >> choice)){ //Error handling.
                     cin.clear();
                     cin.ignore(numeric_limits<streamsize>::max(), '\n');
                     cout << "\033[A\033[2K" << flush;
@@ -408,7 +453,7 @@ class Game{
                     case 3:
                         useJoker();
                         break;
-                    case 99:
+                    case 99: //Secret Code for cheaters.
                         typeWriter("Admin Code Detected... \n"
                             "Secret Condition Unlocked...\n"
                             "Clearing current cards...\n\n");
@@ -534,7 +579,11 @@ void secretGame(){
 }
 
 int main(){
-    SetConsoleOutputCP(CP_UTF8);
+    /*
+    Main function. Aside from the game, you can also use stack operations.
+    */
+
+    SetConsoleOutputCP(CP_UTF8); //Allows sepcific characters such as symbols, and escape sequences to be used.
     displayIntroduction();
     displayDescription();
 
@@ -552,7 +601,7 @@ int main(){
     do{
         displayMenu();
         typeWriter("Choice: ");
-        while(!(cin >> choice)){
+        while(!(cin >> choice)){ //Error Handling
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cout << "\033[A\033[2K" << flush;
@@ -607,7 +656,7 @@ int main(){
             case 5:
                 typeWriter("Exiting the program. Goodbye!");
                 break;
-            default:
+            default: // A way to get inside of the game.
                 system("cls"); // Clear the console screen
                 typeWriter("\n");
                 counter++;
