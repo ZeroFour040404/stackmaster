@@ -113,7 +113,7 @@ struct Card{
     }
 
     string toStringSymbol() const {
-        return rank + suitToSymbol();
+        return rank + ((isRed()) ? "\033[1;31m" + suitToSymbol() + "\033[0m" : "\033[1;30m" + suitToSymbol() + "\033[0m"); // Paints red if Red, black if Black.
     }
 
     bool isFaceCard() const {
@@ -359,7 +359,7 @@ class Game{
                     for(int i = amount; i > 0 && !stack.isEmpty(); --i){
                         auto card = stack.pop();
                         typeWriter("Removed: ");
-                        cout << card->toStringSymbol() << endl << endl;
+                        cout << card->toStringSymbol() << endl;
                     }
                 }else{
                     typeWriter("You've activated my trap! Magician's Left Hand!!\n\n");
@@ -402,11 +402,11 @@ class Game{
                 typeWriter("Current Game State: \n"
                     "   Marks: ");
                     if(marks >= 4){
-                        printf("\033[31m%d\033[0m\n", marks);
+                        cout << "\033[31m" << marks << "\033[0m\n";
                     }else if(marks >= 2 && marks < 4){
-                        printf("\033[91m%d\033[0m\n", marks);
+                        cout << "\033[91m" << marks << "\033[0m\n";
                     }else{
-                        printf("%d\n", marks);
+                        cout << marks << endl;
                     }
                     
                 typeWriter("   Jokers: ");
